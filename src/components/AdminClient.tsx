@@ -10,6 +10,7 @@ import type {
   Category,
   City,
   Issue,
+  IssueReport,
   IssueStatus,
   Poll,
   RadarItem
@@ -17,7 +18,7 @@ import type {
 import { BrandMark } from "./BrandMark";
 import { CityCodeBadge } from "./GoalBar";
 
-type AdminTab = "polls" | "new" | "radar" | "ads" | "manage";
+type AdminTab = "polls" | "new" | "radar" | "reports" | "ads" | "manage";
 
 export function AdminClient() {
   const [loading, setLoading] = useState(true);
@@ -34,6 +35,7 @@ export function AdminClient() {
   const [polls, setPolls] = useState<Poll[]>([]);
   const [ads, setAds] = useState<Ad[]>([]);
   const [radarQueue, setRadarQueue] = useState<RadarItem[]>([]);
+  const [pendingReports, setPendingReports] = useState<IssueReport[]>([]);
   const [settings, setSettings] = useState<AppSettings>({
     collab_group_url: "",
     collab_intro: "",
@@ -87,6 +89,7 @@ export function AdminClient() {
       polls: Poll[];
       ads: Ad[];
       radarQueue: RadarItem[];
+      pendingReports: IssueReport[];
       settings: AppSettings;
     };
     setAdminEmail(json.admin.email);
@@ -94,6 +97,7 @@ export function AdminClient() {
     setPolls(json.polls);
     setAds(json.ads);
     setRadarQueue(json.radarQueue);
+    setPendingReports(json.pendingReports || []);
     setSettings(json.settings);
     const activeP = json.polls.find((p) => p.status === "active");
     setSponsorInput(activeP?.sponsor_name || "");
@@ -280,6 +284,25 @@ export function AdminClient() {
       setEditingRadarId(null);
       await loadOverview();
       showToast("Pauta aprovada e publicada na capa!");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleModerateReport(id: string, status: "approved" | "rejected") {
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/admin/reports/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status })
+      });
+      if (!res.ok) {
+        showToast("Não foi possível moderar o relato.");
+        return;
+      }
+      setPendingReports((cur) => cur.filter((r) => r.id !== id));
+      showToast(status === "approved" ? "Relato aprovado e publicado." : "Relato rejeitado.");
     } finally {
       setBusy(false);
     }
@@ -523,6 +546,7 @@ export function AdminClient() {
             { id: "polls", label: "Enquetes" },
             { id: "new", label: "Nova matéria" },
             { id: "radar", label: `Fila do Radar (${radarQueue.length})` },
+            { id: "reports", label: `Relatos (${pendingReports.length})` },
             { id: "ads", label: `Publicidades (${ads.length})` },
             { id: "manage", label: "Pautas & WhatsApp" }
           ] as Array<{ id: AdminTab; label: string }>
@@ -1085,6 +1109,26 @@ export function AdminClient() {
                 para buscar notícias recentes das 3 cidades.
               </div>
             )}
+          </div>
+        ) : null}
+
+                {tab === "reports" ? (
+          <div className="space-y-3">
+            <div className="rounded-xl border border-zinc-200 bg-white p-4">
+              <h2 className="font-editorial text-lg font-bold">Relatos aguardando moderação</h2>
+              <p className="text-xs text-zinc-600 mt-1">Nada aparece na pauta pública sem sua aprovação.</p>
+            </div>
+            {pendingReports.length > 0 ? pendingReports.map((r) => (
+              <div key={r.id} className="rounded-xl border border-zinc-200 bg-white p-4 space-y-2">
+                <p className="text-xs text-zinc-500">{issues.find((i) => i.id === r.issue_id)?.title || "Pauta"}</p>
+                <p className="text-sm text-zinc-800">{r.text}</p>
+                <p className="text-xs text-zinc-500">{r.author} · {r.area}</p>
+                <div className="flex gap-2 pt-1">
+                  <button type="button" disabled={busy} onClick={() => handleModerateReport(r.id, "approved")} className="px-4 py-2 rounded-lg text-xs font-semibold bg-pulso text-white">Aprovar e publicar</button>
+                  <button type="button" disabled={busy} onClick={() => handleModerateReport(r.id, "rejected")} className="px-4 py-2 rounded-lg text-xs font-semibold border border-zinc-200 bg-white text-zinc-700">Rejeitar</button>
+                </div>
+              </div>
+            )) : <p className="text-sm text-zinc-500">Nenhum relato pendente.</p>}
           </div>
         ) : null}
 

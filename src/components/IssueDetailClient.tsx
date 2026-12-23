@@ -129,11 +129,10 @@ export function IssueDetailClient({
         showToast(json.error || "Não foi possível publicar o relato.");
         return;
       }
-      setReports((cur) => [json.report!, ...cur]);
       setAuthor("");
       setArea("");
       setText("");
-      showToast("Relato publicado!");
+      showToast("Relato recebido! Ele aparece após moderação.");
     } catch {
       showToast("Erro de conexão.");
     } finally {
