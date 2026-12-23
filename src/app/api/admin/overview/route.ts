@@ -17,7 +17,7 @@ export async function GET() {
   }
 
   const sb = getServiceSupabase();
-  const [issuesRes, pollsRes, optionsRes, adsRes, radarRes, settings] =
+  const [issuesRes, pollsRes, optionsRes, adsRes, radarRes, reportsRes, settings] =
     await Promise.all([
       sb
         .from("issues")
@@ -33,6 +33,11 @@ export async function GET() {
       sb
         .from("radar_queue")
         .select("*")
+        .order("created_at", { ascending: false }),
+      sb
+        .from("issue_reports")
+        .select("*")
+        .eq("status", "pending")
         .order("created_at", { ascending: false }),
       loadSettings(true)
     ]);
@@ -56,6 +61,7 @@ export async function GET() {
     polls,
     ads: adsRes.data || [],
     radarQueue: radarRes.data || [],
+    pendingReports: reportsRes.data || [],
     settings
   });
 }
