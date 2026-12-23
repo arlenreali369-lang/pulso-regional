@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS public.issues (
   title TEXT NOT NULL,
   summary TEXT NOT NULL,
   city TEXT NOT NULL CHECK (city IN ('João Neiva', 'Ibiraçu', 'Aracruz', 'Regional')),
-  category TEXT NOT NULL CHECK (category IN ('Saúde', 'Estradas', 'Transporte', 'Educação', 'Segurança', 'Economia')),
+  category TEXT NOT NULL CHECK (category IN ('Saúde', 'Estradas', 'Transporte', 'Educação', 'Segurança', 'Economia', 'Política', 'Cultura', 'Meio Ambiente', 'Esporte')),
   status TEXT NOT NULL DEFAULT 'Em alta' CHECK (status IN ('Em alta', 'Em análise', 'Encaminhada', 'Concluída')),
   featured BOOLEAN NOT NULL DEFAULT false,
   votes INTEGER NOT NULL DEFAULT 0 CHECK (votes >= 0),
@@ -44,8 +44,11 @@ CREATE TABLE IF NOT EXISTS public.issue_reports (
   author TEXT NOT NULL DEFAULT 'Morador(a)',
   area TEXT NOT NULL,
   text TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.issue_reports ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'pending';
 
 CREATE INDEX IF NOT EXISTS idx_reports_issue_id ON public.issue_reports (issue_id, created_at DESC);
 
@@ -104,7 +107,7 @@ CREATE TABLE IF NOT EXISTS public.radar_queue (
   detected_title TEXT NOT NULL,
   suggested_summary TEXT NOT NULL,
   city TEXT NOT NULL CHECK (city IN ('João Neiva', 'Ibiraçu', 'Aracruz', 'Regional')),
-  category TEXT NOT NULL CHECK (category IN ('Saúde', 'Estradas', 'Transporte', 'Educação', 'Segurança', 'Economia')),
+  category TEXT NOT NULL CHECK (category IN ('Saúde', 'Estradas', 'Transporte', 'Educação', 'Segurança', 'Economia', 'Política', 'Cultura', 'Meio Ambiente', 'Esporte')),
   origin TEXT DEFAULT '',
   source_url TEXT DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -141,7 +144,7 @@ DROP POLICY IF EXISTS "public_read_issues" ON public.issues;
 CREATE POLICY "public_read_issues" ON public.issues FOR SELECT USING (true);
 
 DROP POLICY IF EXISTS "public_read_reports" ON public.issue_reports;
-CREATE POLICY "public_read_reports" ON public.issue_reports FOR SELECT USING (true);
+CREATE POLICY "public_read_reports" ON public.issue_reports FOR SELECT USING (status = 'approved');
 
 DROP POLICY IF EXISTS "public_read_polls" ON public.polls;
 CREATE POLICY "public_read_polls" ON public.polls FOR SELECT USING (status IN ('active', 'archived'));
@@ -271,3 +274,16 @@ DROP POLICY IF EXISTS "public_read_pulso_media" ON storage.objects;
 CREATE POLICY "public_read_pulso_media"
   ON storage.objects FOR SELECT
   USING (bucket_id = 'pulso-media');
+
+
+-- ==============================================================
+-- Segurança: votos/cliques só pelo servidor (service_role)
+-- ==============================================================
+REVOKE ALL ON FUNCTION public.toggle_issue_support(UUID, TEXT) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.cast_poll_vote(UUID, UUID, TEXT) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.increment_ad_click(UUID) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.increment_poll_sponsor_click(UUID) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.toggle_issue_support(UUID, TEXT) TO service_role;
+GRANT EXECUTE ON FUNCTION public.cast_poll_vote(UUID, UUID, TEXT) TO service_role;
+GRANT EXECUTE ON FUNCTION public.increment_ad_click(UUID) TO service_role;
+GRANT EXECUTE ON FUNCTION public.increment_poll_sponsor_click(UUID) TO service_role;
