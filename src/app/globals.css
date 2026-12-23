@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf9f7;
+  --card: #ffffff;
+  --ink: #18181b;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --pulso: #c8432e;
+  --pulso-dark: #a63421;
+  --pulso-soft: #fbece8;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.editorial-cover {
+  background: radial-gradient(
+      circle at 85% 20%,
+      rgba(255, 255, 255, 0.16) 0%,
+      transparent 48%
+    ),
+    linear-gradient(135deg, #241917 0%, #7c2b1e 58%, #c8432e 100%);
+}
+
+.editorial-cover-alt {
+  background: radial-gradient(
+      circle at 18% 82%,
+      rgba(200, 67, 46, 0.38) 0%,
+      transparent 55%
+    ),
+    linear-gradient(135deg, #1f2326 0%, #2f3337 100%);
+}
+
+.editorial-cover-warm {
+  background: radial-gradient(
+      circle at 80% 78%,
+      rgba(255, 255, 255, 0.14) 0%,
+      transparent 45%
+    ),
+    linear-gradient(135deg, #9c3220 0%, #c8432e 100%);
+}
+
+.pulse-ring {
+  animation: pulsoDot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulsoDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.65;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
