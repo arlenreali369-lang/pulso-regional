@@ -5,7 +5,7 @@ import { getServiceSupabase, isServiceRoleConfigured } from "@/lib/supabase";
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   const authHeader = req.headers.get("authorization");
-  if (secret && authHeader !== `Bearer ${secret}`) {
+  if (!secret || authHeader !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
   if (!isServiceRoleConfigured()) {
