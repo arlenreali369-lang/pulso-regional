@@ -33,7 +33,7 @@ export async function POST(
   const sb = getServiceSupabase();
   const { data, error } = await sb
     .from("issue_reports")
-    .insert({ issue_id: id, author, area, text })
+    .insert({ issue_id: id, author, area, text, status: "pending" })
     .select("*")
     .single();
 
@@ -44,5 +44,5 @@ export async function POST(
     );
   }
 
-  return NextResponse.json({ report: data }, { status: 201 });
+  return NextResponse.json({ report: data, message: "Relato recebido e aguardando moderação." }, { status: 201 });
 }
