@@ -8,7 +8,11 @@ export const CATEGORIES: Category[] = [
   "Transporte",
   "Educação",
   "Segurança",
-  "Economia"
+  "Economia",
+  "Política",
+  "Cultura",
+  "Meio Ambiente",
+  "Esporte"
 ];
 export const STATUS_FLOW: IssueStatus[] = [
   "Em alta",

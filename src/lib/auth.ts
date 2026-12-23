@@ -23,7 +23,7 @@ export async function getVerifiedAdmin(): Promise<VerifiedAdmin | null> {
     if (error || !data.user || !data.user.email) return null;
 
     const allowedEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-    if (allowedEmail && data.user.email.toLowerCase() !== allowedEmail) {
+    if (!allowedEmail || data.user.email.toLowerCase() !== allowedEmail) {
       return null;
     }
 

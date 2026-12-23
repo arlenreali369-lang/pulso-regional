@@ -106,7 +106,7 @@ export async function loadHomeData(
           .select("*")
           .order("featured", { ascending: false })
           .order("votes", { ascending: false }),
-        sb.from("issue_reports").select("issue_id"),
+        sb.from("issue_reports").select("issue_id").eq("status", "approved"),
         sb
           .from("polls")
           .select("*")
@@ -249,6 +249,7 @@ export async function loadIssueById(
         .from("issue_reports")
         .select("*")
         .eq("issue_id", id)
+        .eq("status", "approved")
         .order("created_at", { ascending: false }),
       sb.from("issues").select("*").neq("id", id).limit(20),
       sb.from("app_settings").select("key, value")

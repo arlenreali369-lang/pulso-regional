@@ -6,7 +6,11 @@ export type Category =
   | "Transporte"
   | "Educação"
   | "Segurança"
-  | "Economia";
+  | "Economia"
+  | "Política"
+  | "Cultura"
+  | "Meio Ambiente"
+  | "Esporte";
 export type IssueStatus = "Em alta" | "Em análise" | "Encaminhada" | "Concluída";
 export type AutomationMode = "review" | "auto-veto";
 
@@ -16,6 +20,7 @@ export interface IssueReport {
   author: string;
   area: string;
   text: string;
+  status?: "pending" | "approved" | "rejected";
   created_at: string;
 }
 

@@ -70,6 +70,18 @@ export function detectCategory(text: string): Category {
   if (/(polícia|policia|segurança|seguranca|iluminação|iluminacao|crime|acidente|roubo|guarda)/.test(lower)) {
     return "Segurança";
   }
+  if (/(câmara|camara|vereador|prefeito|prefeitura|eleição|eleicao|política|politica|deputado)/.test(lower)) {
+    return "Política";
+  }
+  if (/(cultura|show|festa|festival|teatro|música|musica|natal|réveillon|reveillon)/.test(lower)) {
+    return "Cultura";
+  }
+  if (/(meio ambiente|rio|praia|balneabilidade|esgoto|lixo|limpeza|mata|incêndio|incendio)/.test(lower)) {
+    return "Meio Ambiente";
+  }
+  if (/(esporte|futebol|quadra|campo|atleta|campeonato)/.test(lower)) {
+    return "Esporte";
+  }
   return "Economia";
 }
 
