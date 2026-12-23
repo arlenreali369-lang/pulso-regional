@@ -166,12 +166,36 @@ export function IssueDetailClient({
             Pulso <span className="text-pulso">Regional</span>
           </span>
         </Link>
-        <Link
-          href="/"
-          className="text-xs font-medium text-zinc-600 hover:text-zinc-900"
-        >
-          ← Voltar para a capa
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/"
+            className="text-xs font-medium text-zinc-600 hover:text-zinc-900"
+          >
+            ← Voltar para a capa
+          </Link>
+          <button
+            type="button"
+            aria-label="Compartilhar matéria"
+            onClick={async () => {
+              if (navigator.share) {
+                try {
+                  await navigator.share({
+                    title: issue.title,
+                    text: issue.summary,
+                    url: shareUrl
+                  });
+                  return;
+                } catch {
+                  return;
+                }
+              }
+              setShareOpen(true);
+            }}
+            className="rounded-full bg-pulso px-3.5 py-2 text-xs font-semibold text-white hover:bg-pulso-dark"
+          >
+            Compartilhar
+          </button>
+        </div>
       </header>
 
       <main className="mt-5 space-y-5">
