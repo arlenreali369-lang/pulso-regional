@@ -7,8 +7,8 @@ Plataforma regional de notícias, pautas coletivas, **Enquete da Semana patrocin
 ## O que já está incluído
 
 - **Capa Pública (`/`)**: filtros por cidade (`Todas`, `João Neiva`, `Ibiraçu`, `Aracruz`) e tema, pauta em destaque com foto ou capa editorial automática em terracota, barra de meta de apoios, **Enquete da Semana (`Oferecimento`)**, publicidade local identificada com contador de cliques, **Card Stories PNG**, **Quero ser colaborador** (grupo de WhatsApp) e **Seja um parceiro** (Mini Mídia Kit + WhatsApp comercial).
-- **Página da Pauta (`/pauta/[id]`)**: linha do tempo (`Em alta → Em análise → Encaminhada → Concluída`), apoio com trava anti-duplicidade, relatos comunitários, pautas relacionadas e metadados **Open Graph** para prévia bonita no WhatsApp.
-- **Área Adm (`/admin`)**: protegida por **Supabase Auth** (e-mail + senha), com:
+- **Página da Pauta (`/pauta/[id]`)**: linha do tempo (`Em alta → Em análise → Encaminhada → Concluída`), apoio com trava anti-duplicidade, relatos comunitários com moderação no Adm, pautas relacionadas e metadados **Open Graph** para prévia bonita no WhatsApp.
+- **Área Adm (`/admin`)**: protegida por **Supabase Auth** (e-mail + senha) e `ADMIN_EMAIL` obrigatório, com aba **Relatos** para aprovar/rejeitar antes de publicar, e:
   - **Enquetes** (geração automática de rascunho com base nas pautas mais apoiadas, edição de patrocinador, histórico e alternância Revisão / Automático c/ veto);
   - **Nova matéria** (upload real de fotos para Supabase Storage + crédito ou capa editorial automática);
   - **Fila do Radar** (varredura real de feeds RSS públicos de João Neiva, Ibiraçu e Aracruz + hook opcional para resumo com Gemini via `GEMINI_API_KEY`);
@@ -24,7 +24,7 @@ Plataforma regional de notícias, pautas coletivas, **Enquete da Semana patrocin
 1. Acesse [supabase.com](https://supabase.com) e crie um projeto gratuito chamado `pulso-regional`.
 2. Vá em **SQL Editor** → **New query** → cole todo o conteúdo de [`supabase/schema.sql`](supabase/schema.sql) e clique em **Run**.
 3. *(Opcional)* Rode [`supabase/seed.sql`](supabase/seed.sql) para carregar exemplos iniciais (você pode editar ou excluir tudo depois na Área Adm).
-4. Vá em **Authentication** → **Users** → **Add user** e crie seu e-mail e senha de administrador.
+4. Vá em **Authentication** → **Users** → **Add user** e crie seu e-mail e senha de administrador. Desative o cadastro público em **Authentication → Providers → Email** para ninguém criar conta sozinho.
 5. Vá em **Project Settings** → **API** e copie:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
    - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
