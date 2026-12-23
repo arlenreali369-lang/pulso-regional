@@ -7,4 +7,5 @@ node_modules
 *.log
 npm-debug.log*
 next-env.d.ts
+*.tsbuildinfo
 .vercel
