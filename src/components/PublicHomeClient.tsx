@@ -685,6 +685,10 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-3">
+                <a href="/enquete" className="font-semibold text-pulso hover:underline">
+                  Abrir página da enquete
+                </a>
+                <span className="text-zinc-300">|</span>
                 <button
                   type="button"
                   onClick={openSharePoll}
@@ -944,28 +948,35 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
           <p>• Sem boatos, corrente, spam ou ataques pessoais.</p>
           <p>• Tudo passa por checagem antes de ir para a capa.</p>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <a
-            href={initialData.settings.collab_group_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 text-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-pulso hover:bg-pulso-dark text-white transition"
-          >
-            Entrar no grupo de WhatsApp
-          </a>
-          <button
-            type="button"
-            onClick={() =>
-              copyToClipboard(
-                initialData.settings.collab_group_url,
-                "Link do grupo copiado!"
-              )
-            }
-            className="px-3 py-2.5 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
-          >
-            Copiar link
-          </button>
-        </div>
+        {initialData.settings.collab_group_url ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href={initialData.settings.collab_group_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-pulso hover:bg-pulso-dark text-white transition"
+            >
+              Entrar no grupo de WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={() =>
+                copyToClipboard(
+                  initialData.settings.collab_group_url,
+                  "Link do grupo copiado!"
+                )
+              }
+              className="px-3 py-2.5 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
+            >
+              Copiar link
+            </button>
+          </div>
+        ) : (
+          <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+            Grupo de colaboradores em breve. O canal oficial será divulgado
+            aqui assim que estiver pronto.
+          </p>
+        )}
       </Modal>
 
       {/* Modal Parceiros + Mini Mídia Kit */}
@@ -1018,25 +1029,32 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
           <p className="font-semibold text-zinc-900">Mensagem pronta:</p>
           <p className="italic text-zinc-600">&ldquo;{partnerMessage}&rdquo;</p>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <a
-            href={partnerWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 text-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-pulso hover:bg-pulso-dark text-white transition"
-          >
-            Falar no WhatsApp comercial
-          </a>
-          <button
-            type="button"
-            onClick={() =>
-              copyToClipboard(partnerWaUrl, "Link comercial copiado!")
-            }
-            className="px-3 py-2.5 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
-          >
-            Copiar link
-          </button>
-        </div>
+        {partnerWaUrl ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href={partnerWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-pulso hover:bg-pulso-dark text-white transition"
+            >
+              Falar no WhatsApp comercial
+            </a>
+            <button
+              type="button"
+              onClick={() =>
+                copyToClipboard(partnerWaUrl, "Link comercial copiado!")
+              }
+              className="px-3 py-2.5 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
+            >
+              Copiar link
+            </button>
+          </div>
+        ) : (
+          <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+            WhatsApp comercial em breve. O canal oficial de anúncios será
+            divulgado aqui assim que estiver pronto.
+          </p>
+        )}
       </Modal>
 
       {/* Modal Privacidade */}
