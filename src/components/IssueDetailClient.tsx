@@ -13,7 +13,6 @@ import { BrandMark } from "./BrandMark";
 import { CoverVisual } from "./CoverVisual";
 import { CityCodeBadge, GoalBar, statusBadgeClass } from "./GoalBar";
 import { Modal } from "./Modal";
-import { StoryCardModal } from "./StoryCardModal";
 
 export function IssueDetailClient({
   initialIssue,
@@ -37,7 +36,6 @@ export function IssueDetailClient({
   const [text, setText] = useState("");
   const [postingReport, setPostingReport] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const [storyOpen, setStoryOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   function showToast(msg: string) {
@@ -318,17 +316,10 @@ export function IssueDetailClient({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShareOpen(true)}
+                  onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(shareMsg)}`, "_blank", "noopener,noreferrer")}
                   className="w-full py-2 rounded-lg text-xs font-medium border border-zinc-200 bg-white hover:bg-zinc-50"
                 >
                   Compartilhar no WhatsApp
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStoryOpen(true)}
-                  className="w-full py-2 rounded-lg text-xs font-medium border border-zinc-200 bg-white hover:bg-zinc-50"
-                >
-                  Gerar Card para Stories
                 </button>
               </div>
             </div>
@@ -472,12 +463,6 @@ export function IssueDetailClient({
           </button>
         </div>
       </Modal>
-
-      <StoryCardModal
-        issue={storyOpen ? issue : null}
-        onClose={() => setStoryOpen(false)}
-        onDownloaded={() => showToast("Card PNG baixado!")}
-      />
 
       {toast ? (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg text-xs font-medium bg-zinc-900 text-white shadow-lg max-w-sm text-center">

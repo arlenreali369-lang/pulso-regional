@@ -15,7 +15,6 @@ import { BrandMark } from "./BrandMark";
 import { CoverVisual } from "./CoverVisual";
 import { CityCodeBadge, GoalBar, statusBadgeClass } from "./GoalBar";
 import { Modal } from "./Modal";
-import { StoryCardModal } from "./StoryCardModal";
 
 export function PublicHomeClient({ initialData }: { initialData: HomePayload }) {
   const [issues, setIssues] = useState<Issue[]>(initialData.issues);
@@ -38,7 +37,6 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
   const [partnerMode, setPartnerMode] = useState<null | "general" | "poll">(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [shareText, setShareText] = useState<{ title: string; text: string } | null>(null);
-  const [storyIssue, setStoryIssue] = useState<Issue | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   function showToast(msg: string) {
@@ -296,7 +294,7 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
     ]
       .filter(Boolean)
       .join("\n");
-    setShareText({ title: "Texto pronto para WhatsApp", text });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   }
 
   function openSharePoll() {
@@ -322,7 +320,7 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
     ]
       .filter(Boolean)
       .join("\n");
-    setShareText({ title: "Compartilhar Enquete da Semana", text });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   }
 
   const partnerMessage =
@@ -554,13 +552,6 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
                       className="px-3 py-2 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
                     >
                       WhatsApp
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setStoryIssue(hero)}
-                      className="px-3 py-2 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
-                    >
-                      Card Stories
                     </button>
                   </div>
                 </div>
@@ -1115,12 +1106,7 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
         </div>
       </Modal>
 
-      {/* Modal Card Stories PNG */}
-      <StoryCardModal
-        issue={storyIssue}
-        onClose={() => setStoryIssue(null)}
-        onDownloaded={() => showToast("Card PNG baixado!")}
-      />
+      
 
       {/* Toast */}
       {toast ? (
