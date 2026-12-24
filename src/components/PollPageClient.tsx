@@ -28,7 +28,12 @@ export function PollPageClient({ poll: initialPoll, votedOptionId, related }: { 
     <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-10 shadow-sm">
       <p className="uppercase tracking-wider text-xs font-bold text-pulso">Enquete da Semana · Voz da Semana · {poll.week_label}</p>
       <h1 className="font-editorial text-3xl sm:text-5xl font-bold leading-tight mt-3">{poll.question}</h1>
-      <p className="mt-4 text-zinc-600">Vote, veja o resultado e compartilhe. Sua opinião ajuda a pautar João Neiva, Ibiraçu e Aracruz.</p>
+      <div className="mt-5 space-y-3 text-zinc-700 leading-relaxed">
+        <p>A fiscalização de trânsito em Aracruz virou centro do debate depois da confusão envolvendo um cidadão e um agente no Centro, na noite de terça-feira (22). Vídeos e relatos que circularam nas redes levantaram questionamentos sobre abordagem, preparo e diálogo.</p>
+        <p>Na Câmara, a vereadora Adriana Guimarães cobrou a retirada do agente e afirmou que o caso já foi denunciado ao Ministério Público. O deputado estadual eleito Leandro Sperandio também entrou na discussão e perguntou se Aracruz virou uma “fábrica de multas”, defendendo que a paz no trânsito não se constrói apenas com caneta e multa.</p>
+        <p>Do outro lado, moradores também cobram fiscalização contra contramão, motos em calçadas e desrespeito à sinalização. A discussão, portanto, não é só multar ou não multar: é como fiscalizar, com que preparo e com que respeito à população.</p>
+        <p className="font-semibold text-zinc-900">E você, como enxerga essa situação? Vote, veja o resultado e compartilhe.</p>
+      </div>
       <div className="mt-8 space-y-3">
         {poll.options.map(opt=>{
           const pct=total?Math.round(opt.votes/total*100):0;
