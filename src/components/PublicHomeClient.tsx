@@ -851,7 +851,7 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
                 Quero ser colaborador
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Ajude a informar sua cidade! Entre no nosso grupo exclusivo de
+                Ajude a informar sua cidade! Fale direto com a redação pelo
                 WhatsApp para enviar fatos, fotos e pautas de João Neiva,
                 Ibiraçu e Aracruz.
               </p>
@@ -861,7 +861,7 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
               onClick={() => setCollabOpen(true)}
               className="self-start px-4 py-2.5 rounded-lg text-xs font-semibold border border-pulso bg-pulso-soft text-pulso hover:opacity-90 transition"
             >
-              Entrar no grupo de colaboradores →
+              Falar com a redação no WhatsApp →
             </button>
           </div>
 
@@ -942,28 +942,28 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
         </p>
         <div className="mt-4 rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs space-y-1.5">
           <p className="font-semibold text-zinc-900">
-            Combinados rápidos do grupo:
+            Combinados rápidos:
           </p>
           <p>• Priorize fatos, locais e datas (foto própria ajuda muito).</p>
           <p>• Sem boatos, corrente, spam ou ataques pessoais.</p>
           <p>• Tudo passa por checagem antes de ir para a capa.</p>
         </div>
-        {initialData.settings.collab_group_url ? (
+        {true ? (
           <div className="mt-4 flex flex-wrap gap-2">
             <a
-              href={initialData.settings.collab_group_url}
+              href="https://wa.me/5527992563216?text=Ol%C3%A1%2C%20quero%20ser%20colaborador%20do%20Pulso%20Regional.%20Tenho%20uma%20pauta%2Ffato%20para%20enviar."
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 text-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-pulso hover:bg-pulso-dark text-white transition"
             >
-              Entrar no grupo de WhatsApp
+              Enviar pauta no WhatsApp
             </a>
             <button
               type="button"
               onClick={() =>
                 copyToClipboard(
-                  initialData.settings.collab_group_url,
-                  "Link do grupo copiado!"
+                  "https://wa.me/5527992563216",
+                  "Link do WhatsApp copiado!"
                 )
               }
               className="px-3 py-2.5 rounded-lg text-xs font-medium border border-zinc-200 hover:bg-zinc-50"
