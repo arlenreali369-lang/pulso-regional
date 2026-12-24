@@ -4,7 +4,8 @@ import React from "react";
 import { IssueDetailClient } from "@/components/IssueDetailClient";
 import { getExistingVoterHash } from "@/lib/auth";
 import { SITE_NAME } from "@/lib/constants";
-import { loadIssueById } from "@/lib/data";
+import { loadHomeData, loadIssueById } from "@/lib/data";
+import { PollEmbed } from "@/components/PollEmbed";
 
 export const dynamic = "force-dynamic";
 
@@ -61,12 +62,19 @@ export default async function IssueDetailPage({
     );
   }
 
+  const pollIssueIds = new Set([
+    "968122ab-873f-47de-9d7b-bca309de8091",
+    "84a9fbe0-3727-4621-bc45-af6479b2fe1d"
+  ]);
+  const home = pollIssueIds.has(id) ? await loadHomeData(voterHash) : null;
   return (
-    <IssueDetailClient
-      initialIssue={issue}
-      related={related}
-      initialSupported={supported}
-      demoMode={demoMode}
-    />
+    <>
+      <IssueDetailClient initialIssue={issue} related={related} initialSupported={supported} demoMode={demoMode} />
+      {home?.activePoll ? (
+        <div className="mx-auto max-w-3xl px-4 pb-12">
+          <PollEmbed poll={home.activePoll} votedOptionId={home.votedPolls[home.activePoll.id]} />
+        </div>
+      ) : null}
+    </>
   );
 }
