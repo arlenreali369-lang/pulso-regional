@@ -8,22 +8,23 @@ import {
   SITE_SLOGAN,
   STATUS_FLOW
 } from "@/lib/constants";
-import type { Issue, IssueReport } from "@/lib/types";
+import type {Ad, Issue, IssueReport } from "@/lib/types";
 import { BrandMark } from "./BrandMark";
 import { CoverVisual } from "./CoverVisual";
 import { CityCodeBadge, GoalBar, statusBadgeClass } from "./GoalBar";
 import { Modal } from "./Modal";
+import  ProductAdCard,{cleanSummary}  from  "./ProductAdCard";
 
 export function IssueDetailClient({
   initialIssue,
   related,
   initialSupported,
-  demoMode
+  demoMode,ad
 }: {
   initialIssue: Issue;
   related: Issue[];
   initialSupported: boolean;
-  demoMode: boolean;
+  demoMode: boolean;  ad?:Ad|null;
 }) {
   const [issue, setIssue] = useState<Issue>(initialIssue);
   const [reports, setReports] = useState<IssueReport[]>(
@@ -266,10 +267,11 @@ export function IssueDetailClient({
                   Resumo editorial
                 </h2>
                 <p className="mt-2 text-sm sm:text-base leading-relaxed text-zinc-800 whitespace-pre-line">
-                  {issue.summary}
+                  {cleanSummary(issue.summary)}
                 </p>
               </div>
-              <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 text-xs space-y-1">
+              {ad?  <ProductAdCard  ad={ad}  />  :  null}
+<div  className="rounded-lg  border  border-zinc-200  bg-zinc-50  p-3.5  text-xs  space-y-1">
                 <p>
                   <span className="text-zinc-500">Fonte e crédito:</span>{" "}
                   <strong>{issue.source_type}</strong>
