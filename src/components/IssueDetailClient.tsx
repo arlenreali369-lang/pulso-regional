@@ -222,8 +222,7 @@ export function IssueDetailClient({
             {issue.title}
           </h1>
 
-          <CoverVisual issue={issue} className="h-56 sm:h-72 w-full" />
-
+          <CoverVisual issue={issue} className="h-96 sm:h-96  w-full"   />
           {/* Linha do tempo */}
           <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
             <p className="text-xs uppercase tracking-wider font-semibold text-zinc-500 mb-3">
