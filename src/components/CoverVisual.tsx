@@ -18,7 +18,7 @@ export function CoverVisual({
         <img
           src={issue.image_url}
           alt={issue.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover  object-top"
         />
         {issue.image_credit ? (
           <span
