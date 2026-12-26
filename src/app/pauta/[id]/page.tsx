@@ -66,15 +66,28 @@ export default async function IssueDetailPage({
     "968122ab-873f-47de-9d7b-bca309de8091",
     "84a9fbe0-3727-4621-bc45-af6479b2fe1d"
   ]);
-  const home = pollIssueIds.has(id) ? await loadHomeData(voterHash) : null;
+ const  home  =  await  loadHomeData(voterHash);
+  const  ad  =  pickAd(home.ads,  issue.city);
   return (
     <>
-      <IssueDetailClient initialIssue={issue} related={related} initialSupported={supported} demoMode={demoMode} />
+      <IssueDetailClient initialIssue={issue} related={related} initialSupported={supported} demoMode={demoMode}  ad={  ad}  />
       {home?.activePoll ? (
         <div className="mx-auto max-w-3xl px-4 pb-12">
           <PollEmbed poll={home.activePoll} votedOptionId={home.votedPolls[home.activePoll.id]} />
         </div>
       ) : null}
     </>
+  );
+}
+function pickAd(ads: Awaited<ReturnType<typeof loadHomeData>>["ads"], city: string) {
+  const active = ads.filter((ad) => ad.active !== false && ad.link);
+  const byCity = active.filter((ad) => ad.city === city);
+  const all = active.filter((ad) => ad.city === "Todas");
+  return (
+    byCity.find((ad) => ad.image_url) ??
+    all.find((ad) => ad.image_url) ??
+    byCity[0] ??
+    all[0] ??
+    null
   );
 }
