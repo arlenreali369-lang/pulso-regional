@@ -716,11 +716,13 @@ export function PublicHomeClient({ initialData }: { initialData: HomePayload }) 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               {activeAd.image_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
+            <a  href={activeAd.link}  target="_blank"  rel="noopener  noreferrer  sponsored"  onClick={()  =>  handleAdClick(activeAd)}  className="block  shrink-0">
+            <img
                   src={activeAd.image_url}
                   alt={activeAd.company}
                   className="w-full sm:w-44 h-24 rounded-lg object-cover border border-zinc-200 shrink-0"
                 />
+            </a>
               ) : null}
               <div className="flex-1 min-w-0">
                 <h3 className="font-editorial text-lg font-bold leading-snug text-zinc-900">
